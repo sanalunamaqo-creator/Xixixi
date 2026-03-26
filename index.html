@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For my babyy 💖</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      color: white;
+      overflow: hidden;
+
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffc3a0, #ffdde1);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .box {
+      margin-top: 80px;
+      backdrop-filter: blur(10px);
+    }
+
+    .pin-display {
+      font-size: 35px;
+      letter-spacing: 10px;
+      margin: 20px;
+    }
+
+    .keypad button {
+      width: 70px;
+      height: 70px;
+      margin: 10px;
+      font-size: 20px;
+      border-radius: 50%;
+      border: none;
+      background: #ff6b81;
+      color: white;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background: #ff6b81;
+      color: white;
+      cursor: pointer;
+    }
+
+    #typingText {
+      white-space: pre-line;
+      font-size: 18px;
+      margin: 20px;
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div class="box" id="page1">
+  <h2>Masukin kode ya ayangg 💖</h2>
+  <div class="pin-display" id="display">____</div>
+
+  <div class="keypad">
+    <button onclick="press(1)">1</button>
+    <button onclick="press(2)">2</button>
+    <button onclick="press(3)">3</button><br>
+
+    <button onclick="press(4)">4</button>
+    <button onclick="press(5)">5</button>
+    <button onclick="press(6)">6</button><br>
+
+    <button onclick="press(7)">7</button>
+    <button onclick="press(8)">8</button>
+    <button onclick="press(9)">9</button><br>
+
+    <button onclick="resetPin()">❌</button>
+    <button onclick="press(0)">0</button>
+    <button onclick="checkPin()">✔️</button>
+  </div>
+
+  <p id="error"></p>
+</div>
+
+<div class="box" id="page2" style="display:none;">
+  <h2>Mau lanjut buka nggak? 😆💖</h2>
+  <button onclick="no()">Nggak 😢</button>
+  <button onclick="yes()">Buka 💖</button>
+</div>
+
+<div class="box" id="noPage" style="display:none;">
+  <h2>Yahh jahat 😭💔</h2>
+  <img src="https://media.tenor.com/9s8sR0W0K4QAAAAC/cat-hug.gif" width="200">
+  <p>Aku sedih tauu 🥺</p>
+  <button onclick="tryAgain()">Coba lagi 💕</button>
+</div>
+
+<div class="box" id="final" style="display:none;">
+  <h1>Happy Birthday sayangkuu 🎂💖</h1>
+
+  <img src="https://media.tenor.com/4cF7fP7nH7cAAAAC/peach-goma.gif" width="220">
+
+  <p id="typingText"></p>
+</div>
+
+<script>
+let pin = "";
+const text = `Happy birthday ayangg 🎂💖
+
+Walaupun kita lagi jauh sekarang…
+aku tetep ngerasa kamu selalu deket 🥺
+
+Setiap hari aku kangen kamu,
+kangen suara kamu,
+kangen semua hal kecil tentang kamu...
+
+Kadang emang berat ya,
+ga bisa ketemu, ga bisa peluk kamu langsung…
+
+tapi aku yakin…
+semua ini bakal indah pada waktunya 🥹✨
+
+Tunggu aku ya…
+kita pasti bakal ketemu,
+dan ga akan pisah lagi 💕
+
+I love you, always and forever 🤍`;
+
+let i = 0;
+
+function press(num) {
+  if (pin.length < 4) {
+    pin += num;
+    document.getElementById("display").innerText = pin.padEnd(4, "_");
+  }
+}
+
+function resetPin() {
+  pin = "";
+  document.getElementById("display").innerText = "____";
+}
+
+function checkPin() {
+  if (pin === "0802") {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+  } else {
+    document.getElementById("error").innerText = "Salah ayangg 😭";
+    resetPin();
+  }
+}
+
+function no() {
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("noPage").style.display = "block";
+}
+
+function tryAgain() {
+  document.getElementById("noPage").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+}
+
+function yes() {
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("final").style.display = "block";
+  typeWriter();
+}
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typingText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 35);
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.innerHTML = "💖";
+  heart.style.position = "fixed";
+  heart.style.top = "-10px";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.animation = "fall 5s linear";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
